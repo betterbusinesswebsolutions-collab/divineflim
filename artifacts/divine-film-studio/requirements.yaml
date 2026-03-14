@@ -1,0 +1,17 @@
+packages:
+  "framer-motion": "For cinematic scroll animations and smooth reveals"
+  "react-hook-form": "Form state management"
+  "@hookform/resolvers": "Zod integration for forms"
+  "clsx": "Utility for constructing className strings conditionally"
+  "tailwind-merge": "Utility function to efficiently merge Tailwind CSS classes"
+
+images:
+  - path: "artifacts/divine-film-studio/public/images/hero-bg.png"
+    description: "Cinematic dark luxury film set, deep shadows, rich gold lighting accents, moody atmosphere, premium editorial aesthetic, soft volumetric lighting"
+    aspect_ratio: "16:9"
+  - path: "artifacts/divine-film-studio/public/images/abstract-gold.png"
+    description: "Abstract dark background with subtle flowing gold dust and particle light leaks, luxurious, deep black"
+    aspect_ratio: "16:9"
+
+notes:
+  - Using generated Orval hooks from @workspace/api-client-react
