@@ -5,6 +5,7 @@ import { VideosSection } from "@/components/sections/videos";
 import { CorporateReelsSection } from "@/components/sections/corporate-reels";
 import { ServicesSection } from "@/components/sections/services";
 import { ContactSection } from "@/components/sections/contact";
+import { CtaSection } from "@/components/sections/cta";
 import { Chatbot } from "@/components/chatbot";
 
 export default function Home() {
@@ -18,6 +19,7 @@ export default function Home() {
         <CorporateReelsSection />
         <ServicesSection />
         <ContactSection />
+        <CtaSection />
       </main>
 
       <Footer />
