@@ -24,9 +24,10 @@ export function Navbar() {
   };
 
   const navLinks = [
-    { name: "Work", id: "work" },
-    { name: "Services", id: "services" },
-    { name: "Contact", id: "contact" },
+    { name: "Work",      id: "work" },
+    { name: "Corporate", id: "corporate" },
+    { name: "Services",  id: "services" },
+    { name: "Contact",   id: "contact" },
   ];
 
   return (
