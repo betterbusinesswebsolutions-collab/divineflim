@@ -7,13 +7,12 @@ interface Reel {
   id: string;
   type: "reel" | "p";
   url: string;
-  label: string;
 }
 
 const CORPORATE_REELS: Reel[] = [
-  { id: "DOWISvHDTil", type: "p", url: "https://www.instagram.com/p/DOWISvHDTil/", label: "Brand Film" },
-  { id: "DP07rmhjR3n", type: "p", url: "https://www.instagram.com/p/DP07rmhjR3n/", label: "Executive" },
-  { id: "Co8S6piNogt", type: "p", url: "https://www.instagram.com/p/Co8S6piNogt/", label: "Corporate" },
+  { id: "DOWISvHDTil", type: "p", url: "https://www.instagram.com/p/DOWISvHDTil/" },
+  { id: "DP07rmhjR3n", type: "p", url: "https://www.instagram.com/p/DP07rmhjR3n/" },
+  { id: "Co8S6piNogt", type: "p", url: "https://www.instagram.com/p/Co8S6piNogt/" },
 ];
 
 const cardVariants = {
@@ -26,9 +25,7 @@ export function CorporateReelsSection() {
 
   return (
     <section id="corporate" className="py-32 relative overflow-hidden bg-background">
-      {/* Dark structured overlay */}
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/50 via-transparent to-black/50" />
-      {/* Grid texture */}
       <div
         className="pointer-events-none absolute inset-0 opacity-[0.035]"
         style={{
@@ -75,32 +72,36 @@ export function CorporateReelsSection() {
               key={reel.id}
               variants={cardVariants}
               onClick={() => setActive(reel)}
-              className="group relative rounded-xl overflow-hidden border border-white/8 bg-[#060606] cursor-pointer shadow-2xl shadow-black/70"
+              className="group relative rounded-xl overflow-hidden border border-white/10 bg-black cursor-pointer shadow-2xl shadow-black/70"
               style={{ aspectRatio: "9/16" }}
             >
-              {/* Background */}
-              <div className="absolute inset-0 bg-gradient-to-br from-zinc-950 via-black to-zinc-900" />
-              {/* Film grain */}
-              <div
-                className="absolute inset-0 opacity-[0.07]"
-                style={{
-                  backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E")`,
-                  backgroundSize: "150px",
-                }}
-              />
+              {/* Live Instagram preview */}
+              <div className="absolute inset-0">
+                <iframe
+                  src={`https://www.instagram.com/${reel.type}/${reel.id}/embed/`}
+                  className="w-full h-full pointer-events-none"
+                  scrolling="no"
+                  frameBorder="0"
+                  title={`Corporate preview ${reel.id}`}
+                  allow="encrypted-media"
+                />
+              </div>
+
+              {/* Overlay */}
+              <div className="absolute inset-0 bg-black/55 group-hover:bg-black/38 transition-colors duration-400" />
 
               {/* Top accent */}
               <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-primary/40 to-transparent" />
 
-              {/* Corner index */}
-              <div className="absolute top-4 left-4 w-8 h-8 rounded-full bg-primary/15 border border-primary/40 flex items-center justify-center text-primary text-xs font-bold font-mono">
+              {/* Index */}
+              <div className="absolute top-4 left-4 w-7 h-7 rounded-full bg-primary/15 border border-primary/40 flex items-center justify-center text-primary text-xs font-bold font-mono">
                 {String(idx + 1).padStart(2, "0")}
               </div>
 
-              {/* Type label */}
-              <div className="absolute top-4 right-4 flex items-center gap-1.5 text-white/30">
-                <Instagram className="w-3.5 h-3.5" />
-                <span className="text-[10px] font-medium tracking-wider uppercase">{reel.label}</span>
+              {/* Label */}
+              <div className="absolute top-4 right-4 flex items-center gap-1.5 text-white/60">
+                <Instagram className="w-3 h-3" />
+                <span className="text-[10px] font-medium tracking-wider uppercase">Film Reel</span>
               </div>
 
               {/* Play button */}
@@ -108,19 +109,16 @@ export function CorporateReelsSection() {
                 <div className="relative flex items-center justify-center">
                   <div className="absolute w-24 h-24 rounded-full border border-primary/15 group-hover:scale-125 group-hover:opacity-0 transition-all duration-700" />
                   <div className="absolute w-16 h-16 rounded-full border border-primary/25 group-hover:scale-150 group-hover:opacity-0 transition-all duration-500" />
-                  <div className="relative w-16 h-16 rounded-full bg-black/70 backdrop-blur-md border border-primary/40 group-hover:bg-primary group-hover:border-primary flex items-center justify-center transition-all duration-400 shadow-lg shadow-black/60">
-                    <Play className="w-6 h-6 ml-1 text-primary group-hover:text-primary-foreground fill-current transition-colors duration-300" />
+                  <div className="relative w-16 h-16 rounded-full bg-black/70 backdrop-blur-md border border-primary/40 group-hover:bg-primary group-hover:border-primary flex items-center justify-center transition-all duration-300 shadow-lg shadow-black/60">
+                    <Play className="w-6 h-6 ml-1 text-primary group-hover:text-black fill-current transition-colors duration-300" />
                   </div>
                 </div>
               </div>
 
-              {/* Bottom hover reveal */}
-              <div className="absolute bottom-0 left-0 right-0 p-5 bg-gradient-to-t from-black/95 via-black/50 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-400">
-                <p className="text-white text-sm font-medium">View on Instagram</p>
-                <p className="text-white/50 text-xs mt-0.5">Click to play</p>
+              {/* Bottom hover label */}
+              <div className="absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-black/95 to-transparent translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                <p className="text-white text-sm font-medium">Click to play</p>
               </div>
-
-              <div className="absolute inset-0 bg-primary/4 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             </motion.div>
           ))}
         </motion.div>
@@ -144,7 +142,7 @@ export function CorporateReelsSection() {
         </motion.div>
       </div>
 
-      {/* Modal */}
+      {/* Playback Modal */}
       <AnimatePresence>
         {active && (
           <motion.div
@@ -175,7 +173,6 @@ export function CorporateReelsSection() {
                 className="w-full h-full"
                 scrolling="no"
                 frameBorder="0"
-                allowTransparency={true}
                 allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share"
                 title={`Instagram ${active.type} ${active.id}`}
               />
